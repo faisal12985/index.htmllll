@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #070b1a;
+            --bg-secondary: #0d1333;
+            --bg-card: rgba(15, 23, 60, 0.6);
+            --text-primary: #e8eaf6;
+            --text-secondary: #9fa8da;
+            --text-muted: #7986cb;
+            --accent: #5c6bc0;
+            --accent-glow: rgba(92, 107, 192, 0.4);
+            --blue-heart: #64b5f6;
+            --border: rgba(92, 107, 192, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+        /* Stars Canvas */
+        #stars-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Ambient Glow Blobs */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glow-1 {
+            width: 500px; height: 500px;
+            background: #3f51b5;
+            top: -100px; left: -100px;
+            animation: floatGlow 20s ease-in-out infinite;
+        }
+        .glow-2 {
+            width: 400px; height: 400px;
+            background: #1a237e;
+            bottom: -50px; right: -50px;
+            animation: floatGlow 25s ease-in-out infinite reverse;
+        }
+        .glow-3 {
+            width: 300px; height: 300px;
+            background: #5c6bc0;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: floatGlow 18s ease-in-out infinite 5s;
+        }
+
+        @keyframes floatGlow {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(30px, -40px); }
+            50% { transform: translate(-20px, 30px); }
+            75% { transform: translate(40px, 20px); }
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px;
+            position: relative;
+        }
+
+        /* Fade In Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .fade-in-delay-1 { transition-delay: 0.2s; }
+        .fade-in-delay-2 { transition-delay: 0.4s; }
+        .fade-in-delay-3 { transition-delay: 0.6s; }
+        .fade-in-delay-4 { transition-delay: 0.8s; }
+
+        /* ============ WELCOME SECTION ============ */
+        #welcome {
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        .welcome-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 3.2rem);
+            font-weight: 500;
+            line-height: 1.4;
+            max-width: 700px;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .welcome-heading .heart {
+            display: inline-block;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        .welcome-sub {
+            margin-top: 32px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+
+        .scroll-hint svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-muted);
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateY(0); opacity: 0.6; }
+            50% { transform: translateY(8px); opacity: 1; }
+        }
+
+        /* Divider */
+        .section-divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--accent), transparent);
+            margin: 0 auto 40px;
+        }
+
+        /* ============ GALLERY SECTION ============ */
+        #gallery {
+            min-height: auto;
+            padding: 100px 24px;
+        }
+
+        .gallery-caption {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 14px;
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--border);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(92, 107, 192, 0.2);
+            z-index: 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(7, 11, 26, 0.5), transparent 50%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 11, 26, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+
+        .lightbox.active img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .lightbox-prev { left: 24px; }
+        .lightbox-next { right: 24px; }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* ============ LETTER SECTION ============ */
+        #letter {
+            padding: 100px 24px;
+        }
+
+        .letter-container {
+            max-width: 640px;
+            width: 100%;
+        }
+
+        .letter-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .letter-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 2;
+            color: var(--text-secondary);
+            text-align: left;
+        }
+
+        .letter-text p {
+            margin-bottom: 24px;
+        }
+
+        .letter-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .letter-text .highlight {
+            color: var(--blue-heart);
+            font-style: italic;
+        }
+
+        /* ============ HOPE SECTION ============ */
+        #hope {
+            padding: 100px 24px;
+            text-align: center;
+        }
+
+        .hope-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 2;
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        .hope-text p {
+            margin-bottom: 24px;
+        }
+
+        .hope-text .dream-line {
+            color: var(--blue-heart);
+            font-style: italic;
+            font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+        }
+
+        /* ============ GOODBYE SECTION ============ */
+        #goodbye {
+            min-height: 100vh;
+            text-align: center;
+            padding: 100px 24px;
+        }
+
+        .goodbye-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            border: 1px solid var(--accent);
+            border-radius: 60px;
+            background: transparent;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            cursor: pointer;
+            letter-spacing: 0.05em;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goodbye-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: 60px;
+        }
+
+        .goodbye-btn:hover::before {
+            opacity: 0.1;
+        }
+
+        .goodbye-btn:hover {
+            box-shadow: 0 0 30px var(--accent-glow), 0 0 60px rgba(92, 107, 192, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .goodbye-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .goodbye-message {
+            margin-top: 48px;
+            max-width: 520px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+            pointer-events: none;
+        }
+
+        .goodbye-message.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .goodbye-message p {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1rem, 2.5vw, 1.15rem);
+            line-height: 2.2;
+            color: var(--text-secondary);
+        }
+
+        .goodbye-message .final-heart {
+            display: inline-block;
+            animation: heartbeat 2s ease-in-out infinite;
+        }
+
+        .goodbye-message .final-line {
+            color: var(--blue-heart);
+            font-style: italic;
+            margin-top: 8px;
+            display: block;
+        }
+
+        .wait-message {
+            margin-top: 60px;
+            max-width: 520px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+            pointer-events: none;
+        }
+
+        .wait-message.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        .wait-message p {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+            line-height: 2;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            margin-top: 24px;
+            padding: 20px;
+            border: 1px solid rgba(92, 107, 192, 0.3);
+            border-radius: 12px;
+            background: rgba(92, 107, 192, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .contact-number {
+            font-size: 1.1rem;
+            color: var(--blue-heart);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        /* ============ MUSIC TOGGLE ============ */
+        .music-toggle {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: rgba(13, 19, 51, 0.8);
+            backdrop-filter: blur(12px);
+            color: var(--text-secondary);
+            cursor: pointer;
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .music-toggle:hover {
+            border-color: var(--accent);
+            color: var(--blue-heart);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .music-toggle svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .music-toggle .bar {
+            display: inline-block;
+            width: 3px;
+            margin: 0 1.5px;
+            background: currentColor;
+            border-radius: 2px;
+            transition: height 0.3s ease;
+        }
+
+        .music-toggle.playing .bar:nth-child(1) { height: 8px; animation: musicBar 0.8s ease-in-out infinite 0s; }
+        .music-toggle.playing .bar:nth-child(2) { height: 14px; animation: musicBar 0.8s ease-in-out infinite 0.15s; }
+        .music-toggle.playing .bar:nth-child(3) { height: 6px; animation: musicBar 0.8s ease-in-out infinite 0.3s; }
+        .music-toggle.playing .bar:nth-child(4) { height: 12px; animation: musicBar 0.8s ease-in-out infinite 0.1s; }
+        .music-toggle:not(.playing) .bar { height: 3px; }
+
+        @keyframes musicBar {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+
+        /* Music label tooltip */
+        .music-label {
+            position: fixed;
+            bottom: 82px;
+            right: 28px;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            opacity: 0;
+            transform: translateY(5px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 500;
+        }
+
+        .music-toggle:hover + .music-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============ FOOTER ============ */
+        .site-footer {
+            text-align: center;
+            padding: 40px 24px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .site-footer p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            opacity: 0.5;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 640px) {
+            section {
+                padding: 60px 20px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+
+            .gallery-item {
+                border-radius: 8px;
+            }
+
+            .lightbox-nav {
+                width: 36px;
+                height: 36px;
+            }
+            .lightbox-prev { left: 12px; }
+            .lightbox-next { right: 12px; }
+
+            .music-toggle {
+                bottom: 20px;
+                right: 20px;
+                width: 42px;
+                height: 42px;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+            .fade-in {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Stars -->
+    <canvas id="stars-canvas"></canvas>
+
+    <!-- Ambient Glow -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Image preview">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close preview">✕</button>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">‹</button>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">›</button>
+        <img id="lightbox-img" src="" alt="Memory photo">
+        <div class="lightbox-counter" id="lightbox-counter"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Welcome Section -->
+        <section id="welcome">
+            <h1 class="welcome-heading fade-in">
+                For someone who was never<br>just an online friend <span class="heart">💙</span>
+            </h1>
+            <p class="welcome-sub fade-in fade-in-delay-2">scroll down gently… this is for you</p>
+            <div class="scroll-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery">
+            <div class="section-divider fade-in"></div>
+            <p class="gallery-caption fade-in">Every picture here holds a piece of you ✨</p>
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Images generated by JS -->
+            </div>
+        </section>
+
+        <!-- Letter Section -->
+        <section id="letter">
+            <div class="letter-container">
+                <div class="section-divider fade-in"></div>
+                <p class="letter-label fade-in">the last one convo of us dear akshita </p>
+                <div class="letter-text fade-in fade-in-delay-1">
+                    <p>I don't really know how to say this… but maybe this is our last conversation for now.</p>
+                    <p>You were never just an online friend to me… you were someone special, someone real.</p>
+                    <p><span class="highlight">Out of all the people I've met, tum meri sabse zyada bestest person the, ho… aur hamesha rahoge 💙</span></p>
+                    <p>I know life is taking you somewhere else right now, and maybe this is how things were meant to be.</p>
+                    <p>I wish I could've done more for you… but jo bhi time mila, woh mere liye enough se bhi zyada tha.</p>
+                    <p>Thank you for being part of my life. You'll always have a place in my heart… <span class="highlight">quietly, forever.</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hope Section -->
+        <section id="hope">
+            <div class="section-divider fade-in"></div>
+            <div class="hope-text fade-in fade-in-delay-1">
+                <p>Maybe not today, maybe not tomorrow… but I believe, iss janam me kahin na kahin hum phir milenge.</p>
+                <p>Not behind screens, not through chats… but face to face, with the same connection we always had.</p>
+                <p class="dream-line">And when that day comes… I'll just smile and say — "I knew we would."</p>
+            </div>
+        </section>
+
+        <!-- Goodbye Section -->
+        <section id="goodbye">
+            <div class="section-divider fade-in"></div>
+            <button class="goodbye-btn fade-in" id="goodbye-btn">
+                <span>One Last Thing...</span>
+            </button>
+            <div class="goodbye-message" id="goodbye-message">
+                <p>
+                    Goodbye… not forever, just for now <span class="final-heart">💙</span>
+                    <br><br>
+                    Take care of yourself.
+                    <br>
+                    And please don't forget —
+                    <span class="final-line">you meant a lot more than words can ever explain.</span>
+                </p>
+                <div class="wait-message" id="wait-message">
+                    <p>
+                        Until then, I'll be here… waiting for you to come back.
+                        <br><br>
+                        <span class="highlight">When you need me, reach out. I'll always answer.</span>
+                    </p>
+                    <div class="contact-info">
+                        <div class="contact-label">reach me at</div>
+                        <div class="contact-number">9832896557</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>made with everything i couldn't say out loud</p>
+    </footer>
+
+    <!-- Music Toggle -->
+    <button class="music-toggle" id="music-toggle" aria-label="Toggle music">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+    </button>
+    <div class="music-label">music</div>
+
+    <!-- Audio (using a royalty-free lofi URL — replace with your own if needed) -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://cdn.pixabay.com/audio/2024/11/01/audio_3966b4e1d8.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ========== STARS / PARTICLES ==========
+        (function() {
+            const canvas = document.getElementById('stars-canvas');
+            const ctx = canvas.getContext('2d');
+            let stars = [];
+            const STAR_COUNT = 120;
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function createStars() {
+                stars = [];
+                for (let i = 0; i < STAR_COUNT; i++) {
+                    stars.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: Math.random() * 1.5 + 0.3,
+                        alpha: Math.random() * 0.6 + 0.2,
+                        drift: (Math.random() - 0.5) * 0.15,
+                        rise: -(Math.random() * 0.12 + 0.03),
+                        pulse: Math.random() * Math.PI * 2,
+                        pulseSpeed: Math.random() * 0.015 + 0.005
+                    });
+                }
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (const s of stars) {
+                    s.pulse += s.pulseSpeed;
+                    const alpha = s.alpha * (0.6 + 0.4 * Math.sin(s.pulse));
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(179, 196, 255, ${alpha})`;
+                    ctx.fill();
+
+                    // Subtle glow for bigger stars
+                    if (s.r > 1) {
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r * 3, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(140, 160, 255, ${alpha * 0.1})`;
+                        ctx.fill();
+                    }
+
+                    s.x += s.drift;
+                    s.y += s.rise;
+
+                    if (s.y < -10) {
+                        s.y = canvas.height + 10;
+                        s.x = Math.random() * canvas.width;
+                    }
+                    if (s.x < -10) s.x = canvas.width + 10;
+                    if (s.x > canvas.width + 10) s.x = -10;
+                }
+                requestAnimationFrame(draw);
+            }
+
+            resize();
+            createStars();
+            draw();
+            window.addEventListener('resize', () => { resize(); createStars(); });
+        })();
+
+        // ========== GALLERY ==========
+        (function() {
+            const grid = document.getElementById('gallery-grid');
+            const imageFiles = [
+                'ak1.jpeg','ak2.jpeg','ak3.jpeg','ak4.jpeg','ak5.jpeg','ak6.jpeg','ak7.jpeg','ak8.jpeg','ak9.jpeg','ak10.jpeg',
+                'ak11.jpeg','ak12.jpeg','ak13.jpeg','ak14.jpeg','ak16.jpeg','ak17.jpeg','ak18.jpeg','ak19.jpeg','ak20.jpeg','ak21.jpeg'
+            ];
+
+            const images = [];
+            imageFiles.forEach((file, i) => {
+                const url = file;
+                images.push(url);
+
+                const item = document.createElement('div');
+                item.className = 'gallery-item fade-in';
+                item.style.transitionDelay = `${(i % 10) * 0.06}s`;
+                item.innerHTML = `<img src="${url}" alt="Memory ${i + 1}" loading="lazy">`;
+                item.addEventListener('click', () => openLightbox(i));
+                grid.appendChild(item);
+            });
+
+            // Lightbox
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCounter = document.getElementById('lightbox-counter');
+            let currentIndex = 0;
+
+            function openLightbox(index) {
+                currentIndex = index;
+                lightboxImg.src = images[index];
+                lightboxCounter.textContent = `${index + 1} / ${images.length}`;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            function navigate(dir) {
+                currentIndex = (currentIndex + dir + images.length) % images.length;
+                lightboxImg.src = images[currentIndex];
+                lightboxCounter.textContent = `${currentIndex + 1} / ${images.length}`;
+            }
+
+            document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+            document.getElementById('lightbox-prev').addEventListener('click', () => navigate(-1));
+            document.getElementById('lightbox-next').addEventListener('click', () => navigate(1));
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') navigate(-1);
+                if (e.key === 'ArrowRight') navigate(1);
+            });
+        })();
+
+        // ========== SCROLL FADE-IN ==========
+        (function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        })();
+
+        // ========== GOODBYE BUTTON ==========
+        (function() {
+            const btn = document.getElementById('goodbye-btn');
+            const msg = document.getElementById('goodbye-message');
+            const waitMsg = document.getElementById('wait-message');
+            let revealed = false;
+
+            btn.addEventListener('click', () => {
+                if (revealed) return;
+                revealed = true;
+                msg.classList.add('revealed');
+                waitMsg.classList.add('revealed');
+                btn.style.opacity = '0.4';
+                btn.style.pointerEvents = 'none';
+            });
+        })();
+
+        // ========== MUSIC TOGGLE ==========
+        (function() {
+            const audio = document.getElementById('bg-music');
+            const toggle = document.getElementById('music-toggle');
+            let isPlaying = false;
+
+            // Try autoplay on first interaction
+            function attemptPlay() {
+                if (isPlaying) return;
+                audio.volume = 0.35;
+                audio.play().then(() => {
+                    isPlaying = true;
+                    toggle.classList.add('playing');
+                }).catch(() => {
+                    // Autoplay blocked, user must click
+                });
+            }
+
+            toggle.addEventListener('click', () => {
+                if (isPlaying) {
+                    audio.pause();
+                    isPlaying = false;
+                    toggle.classList.remove('playing');
+                } else {
+                    audio.volume = 0.35;
+                    audio.play().then(() => {
+                        isPlaying = true;
+                        toggle.classList.add('playing');
+                    }).catch(() => {});
+                }
+            });
+
+            // Attempt autoplay on first user interaction
+            document.addEventListener('click', attemptPlay, { once: true });
+            document.addEventListener('touchstart', attemptPlay, { once: true });
+        })();
+    </script>
+</body>
+</html>
